@@ -267,6 +267,7 @@ Dark / Light Theme
 ==================================================*/
 
 const themeButton = document.getElementById("theme-toggle");
+const themeIcon = themeButton.querySelector("i");
 
 const savedTheme = localStorage.getItem("theme");
 
@@ -274,7 +275,7 @@ if(savedTheme === "light"){
 
 document.body.classList.add("light");
 
-themeButton.innerHTML='<i class="fas fa-sun"></i>';
+themeIcon.className = "fas fa-sun";
 
 }
 
@@ -286,13 +287,13 @@ if(document.body.classList.contains("light")){
 
 localStorage.setItem("theme","light");
 
-themeButton.innerHTML='<i class="fas fa-sun"></i>';
+themeIcon.className = "fas fa-sun";
 
 }else{
 
 localStorage.setItem("theme","dark");
 
-themeButton.innerHTML='<i class="fas fa-moon"></i>';
+themeIcon.className = "fas fa-moon";
 
 }
 
@@ -378,15 +379,17 @@ const overlay=document.createElement("div");
 
 overlay.className="image-overlay";
 
-overlay.innerHTML=`
+const imageBox=document.createElement("div");
 
-<div class="image-box">
+imageBox.className="image-box";
 
-<img src="${img.src}">
+const enlargedImage=document.createElement("img");
 
-</div>
+enlargedImage.src=img.src;
+enlargedImage.alt=img.alt;
 
-`;
+imageBox.appendChild(enlargedImage);
+overlay.appendChild(imageBox);
 
 document.body.appendChild(overlay);
 
@@ -560,9 +563,9 @@ const year=document.querySelector(".copyright");
 
 if(year){
 
-year.innerHTML=
+year.textContent=
 
-`© ${new Date().getFullYear()} Gourab Bhanja • IIT Gandhinagar`;
+`© ${new Date().getFullYear()} Gourab Bhanja`;
 
 }
 
